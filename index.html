@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Domineering • Mini Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Domineering</h1>
+      <div class="controls">
+        <span class="pill" id="turnPill">
+          <span class="chip blue"></span>
+          <span>Vertical’s turn</span>
+        </span>
+        <button class="btn" id="howToBtn">How to Play</button>
+        <button class="btn" id="undoBtn">Undo</button>
+        <button class="btn" id="sizeBtn">Board Size</button>
+        <button class="btn" id="resetBtn">Reset</button>
+      </div>
+    </header>
+
+    <main>
+      <div class="board-card">
+        <!-- SVG game board -->
+        <svg id="board" class="board" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" aria-label="Domineering board">
+          <!-- dots, previews & moves are injected by JS -->
+        </svg>
+      </div>
+    </main>
+
+    <footer>
+      <div class="status">Two players alternate placing dominoes. If you can’t move, you lose.</div>
+    </footer>
+  </div>
+
+  <!-- How to Play modal -->
+  <div id="howToModal" class="modal-backdrop" style="display:none;">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="howto-title">
+      <h2 id="howto-title">How to Play</h2>
+      <p>
+        Domineering is a 2-player placement game:<br>
+        • <strong>Blue (Vertical)</strong> places vertical dominoes.<br>
+        • <strong>Red (Horizontal)</strong> places horizontal dominoes.<br>
+        • Players alternate turns and cannot overlap existing pieces.<br>
+        • If you cannot move on your turn, you lose.
+      </p>
+      <button class="btn" id="closeHowTo">Got it!</button>
+    </div>
+  </div>
+
+  <!-- Winner overlay -->
+  <div id="winnerOverlay" class="winner-backdrop" style="display:none;">
+    <div class="winner-card" role="dialog" aria-modal="true" aria-labelledby="winnerText">
+      <h2 id="winnerText"></h2>
+      <button class="btn" id="restartBtn">Play Again</button>
+    </div>
+  </div>
+
+  <!-- Board Size modal -->
+  <div id="sizeModal" class="modal-backdrop" style="display:none;">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="size-title">
+      <h2 id="size-title">Choose Board Size</h2>
+      <p style="margin-bottom:10px;">Pick a grid size (cells). Bigger boards last longer.</p>
+      <div style="display:flex; gap:8px; margin-bottom:8px;">
+        <button class="btn" data-size="6">6 × 6</button>
+        <button class="btn" data-size="8">8 × 8</button>
+        <button class="btn" data-size="10">10 × 10</button>
+      </div>
+      <button class="btn" id="sizeClose">Cancel</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
